@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-obsidian: #141413;
+  --accent-slate-circle: #c82d1b;
+  --bg-paper: #f5f5f3;
+  --bg-surface: #ffffff;
+  --border-hairline: #d6d6d0;
+  --ink-primary: #141413;
+  --ink-secondary: #4a4a46;
+  --ink-eyebrow: #6b6b65;
+  --accent-sage: #c82d1b;
+  --accent-sage-soft: #fcece9;
+  --accent-sage-border: #f2c2ba;
+  --accent-sage-ink: #9e1f11;
+  --accent-ochre: #b47b18;
+  --accent-ochre-soft: #faf3e2;
+  --accent-ochre-border: #e5cf9e;
+  --accent-ochre-ink: #855e10;
+}
+
+.dark {
+  --bg-paper: #111110;
+  --bg-surface: #1b1b19;
+  --border-hairline: rgba(244, 244, 240, 0.12);
+  --ink-primary: #f4f4f0;
+  --ink-secondary: #b8b8b0;
+  --ink-eyebrow: #8b8b83;
+  --accent-sage: #d63d29;
+  --accent-sage-soft: rgba(214, 61, 41, 0.2);
+  --accent-sage-border: rgba(255, 138, 120, 0.35);
+  --accent-sage-ink: #ff8a78;
+  --accent-ochre: #ecc269;
+  --accent-ochre-soft: rgba(180, 123, 24, 0.2);
+  --accent-ochre-border: rgba(236, 194, 105, 0.35);
+  --accent-ochre-ink: #ecc269;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-accent {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-spec {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-eyebrow);
+}
+
+.section-numeral {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.85;
+  color: #dcdcd6;
+  user-select: none;
+}
+
+.dark .section-numeral {
+  color: rgba(244, 244, 240, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

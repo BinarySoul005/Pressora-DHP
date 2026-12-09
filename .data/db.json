@@ -1,0 +1,2510 @@
+{
+  "seq": 1008,
+  "users": [
+    {
+      "id": "usr-demo-customer",
+      "email": "customer@pressora.in",
+      "passwordHash": "$2b$10$/anQdZgOAIgWFhA.fhWnneTKHNWn5rz9mzGLgIIxYUf6bP/NlZTSm",
+      "fullName": "Elena Vance",
+      "companyName": "Peak Trail Collective",
+      "phone": "+44 20 7946 0821",
+      "role": "customer",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-admin",
+      "email": "admin@pressora.in",
+      "passwordHash": "$2b$10$Jllma2HLhgD59iUX4qKrb.zIZUHcFXLHiF9yIEXbxMJeUqBhzYmRa",
+      "fullName": "Marcus Reid",
+      "companyName": "Pressora Print Studio",
+      "phone": "+44 20 7946 0110",
+      "role": "admin",
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "usr-c750d78e-1b44-4eb7-a94f-3e43c15788fb",
+      "email": "testcust_1796719925449@example.com",
+      "passwordHash": "$2b$10$8/SnZoTmaZXlWyScEhvfD.KYnKdYXNH7Ma7w0ey1IljCWhjaqm34e",
+      "fullName": "Alex Customer",
+      "companyName": "Summit Print Lab",
+      "phone": "",
+      "role": "customer",
+      "createdAt": "2026-12-08T08:52:05.690Z"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "div-labels",
+      "slug": "labels-stickers",
+      "name": "Labels & Stickers",
+      "tagline": "Weatherproof die-cut vinyl, matte BOPP & packaging rolls",
+      "sortOrder": 1,
+      "specDefaults": {
+        "bleedMm": 3,
+        "dpi": 300
+      }
+    },
+    {
+      "id": "div-race",
+      "slug": "race-event-numbers",
+      "name": "Race & Event Numbers",
+      "tagline": "Tear-proof Tyvek bibs with automated CSV variable-data merge",
+      "sortOrder": 2,
+      "specDefaults": {
+        "bleedMm": 3,
+        "dpi": 300,
+        "punchSafetyMm": 12
+      }
+    },
+    {
+      "id": "div-mtb",
+      "slug": "mtb-boards",
+      "name": "MTB Boards",
+      "tagline": "Trail-grade polypropylene number plates with zip-tie clearance",
+      "sortOrder": 3,
+      "specDefaults": {
+        "bleedMm": 5,
+        "dpi": 300,
+        "punchSafetyMm": 12
+      }
+    },
+    {
+      "id": "div-stamps",
+      "slug": "stamps",
+      "name": "Stamps",
+      "tagline": "Precision laser-engraved rubber & self-inking mounts",
+      "sortOrder": 4,
+      "specDefaults": {
+        "bleedMm": 0,
+        "dpi": 600
+      }
+    },
+    {
+      "id": "div-trophies",
+      "slug": "trophies",
+      "name": "Trophies",
+      "tagline": "Layered bamboo, brushed alloy & cast acrylic awards",
+      "sortOrder": 5,
+      "specDefaults": {
+        "bleedMm": 2,
+        "dpi": 300
+      }
+    },
+    {
+      "id": "div-laser",
+      "slug": "laser-cut-work",
+      "name": "Laser-Cut Work",
+      "tagline": "Architectural signage, tags & intricate batch fabrication",
+      "sortOrder": 6,
+      "specDefaults": {
+        "bleedMm": 0,
+        "dpi": 300
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-sticker",
+      "divisionId": "div-labels",
+      "divisionSlug": "labels-stickers",
+      "slug": "custom-vinyl-sticker",
+      "name": "Parameter Vinyl Sticker",
+      "description": "Single flexible sticker engine — configure any dimension, shape & film.",
+      "minWidthMm": 25,
+      "maxWidthMm": 450,
+      "minHeightMm": 25,
+      "maxHeightMm": 450,
+      "defaultWidthMm": 90,
+      "defaultHeightMm": 55,
+      "bleedMm": 3,
+      "safeMarginMm": 4,
+      "outputDpi": 300,
+      "supportsCsvMerge": false,
+      "baseSetupFee": 500,
+      "ratePerCm2": 0.75,
+      "minUnitPrice": 18,
+      "materials": [
+        {
+          "id": "vinyl-matte",
+          "label": "Matte Polymeric Vinyl",
+          "multiplier": 1,
+          "finishNote": "UV laminated 5yr outdoor"
+        },
+        {
+          "id": "vinyl-gloss",
+          "label": "High-Gloss Vinyl",
+          "multiplier": 1.05,
+          "finishNote": "Vibrant saturation"
+        },
+        {
+          "id": "clear-bopp",
+          "label": "Clear Polypropylene",
+          "multiplier": 1.18,
+          "finishNote": "No-label glass look"
+        },
+        {
+          "id": "kraft-paper",
+          "label": "Recycled Kraft Stock",
+          "multiplier": 0.95,
+          "finishNote": "Warm tactile craft finish"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "90 x 55 mm",
+          "widthMm": 90,
+          "heightMm": 55
+        },
+        {
+          "label": "75 x 75 mm",
+          "widthMm": 75,
+          "heightMm": 75
+        },
+        {
+          "label": "148 x 105 mm (A6)",
+          "widthMm": 148,
+          "heightMm": 105
+        }
+      ]
+    },
+    {
+      "id": "prod-bib",
+      "divisionId": "div-race",
+      "divisionSlug": "race-event-numbers",
+      "slug": "tyvek-race-bib",
+      "name": "Variable-Data Race Bib",
+      "description": "Waterproof Tyvek bib with automatic CSV rider/runner merge & hole safety zones.",
+      "minWidthMm": 140,
+      "maxWidthMm": 297,
+      "minHeightMm": 100,
+      "maxHeightMm": 210,
+      "defaultWidthMm": 210,
+      "defaultHeightMm": 148,
+      "bleedMm": 3,
+      "safeMarginMm": 8,
+      "outputDpi": 300,
+      "supportsCsvMerge": true,
+      "baseSetupFee": 950,
+      "ratePerCm2": 0.28,
+      "minUnitPrice": 45,
+      "materials": [
+        {
+          "id": "tyvek-105g",
+          "label": "DuPont Tyvek 105gsm",
+          "multiplier": 1,
+          "finishNote": "Tear & sweat proof"
+        },
+        {
+          "id": "synthetic-220",
+          "label": "Synthetic Tear-Proof 220um",
+          "multiplier": 1.22,
+          "finishNote": "Ultra-rigid stage bib"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "210 x 148 mm (A5)",
+          "widthMm": 210,
+          "heightMm": 148
+        },
+        {
+          "label": "200 x 160 mm (Triathlon)",
+          "widthMm": 200,
+          "heightMm": 160
+        },
+        {
+          "label": "240 x 180 mm (Marathon)",
+          "widthMm": 240,
+          "heightMm": 180
+        }
+      ]
+    },
+    {
+      "id": "prod-mtb",
+      "divisionId": "div-mtb",
+      "divisionSlug": "mtb-boards",
+      "slug": "enduro-mtb-plate",
+      "name": "Enduro / DH MTB Board",
+      "description": "Impact-resistant handlebar plate with variable CSV rider seeding.",
+      "minWidthMm": 160,
+      "maxWidthMm": 240,
+      "minHeightMm": 140,
+      "maxHeightMm": 220,
+      "defaultWidthMm": 195,
+      "defaultHeightMm": 175,
+      "bleedMm": 5,
+      "safeMarginMm": 10,
+      "outputDpi": 300,
+      "supportsCsvMerge": true,
+      "baseSetupFee": 1200,
+      "ratePerCm2": 0.65,
+      "minUnitPrice": 95,
+      "materials": [
+        {
+          "id": "polyprop-1mm",
+          "label": "1mm Flex Polypropylene",
+          "multiplier": 1,
+          "finishNote": "Conforms cleanly to cables"
+        },
+        {
+          "id": "coroplast-3mm",
+          "label": "3mm Rigid Fluted Board",
+          "multiplier": 1.15,
+          "finishNote": "Downhill fork-mount rigid"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "195 x 175 mm (Enduro)",
+          "widthMm": 195,
+          "heightMm": 175
+        },
+        {
+          "label": "215 x 190 mm (DH Pro)",
+          "widthMm": 215,
+          "heightMm": 190
+        }
+      ]
+    },
+    {
+      "id": "prod-stamp",
+      "divisionId": "div-stamps",
+      "divisionSlug": "stamps",
+      "slug": "custom-rubber-stamp",
+      "name": "Precision Packaging Stamp",
+      "description": "600 DPI laser-etched rubber die mounted to hardwood or self-inking frame.",
+      "minWidthMm": 20,
+      "maxWidthMm": 180,
+      "minHeightMm": 15,
+      "maxHeightMm": 120,
+      "defaultWidthMm": 70,
+      "defaultHeightMm": 35,
+      "bleedMm": 0,
+      "safeMarginMm": 2,
+      "outputDpi": 600,
+      "supportsCsvMerge": false,
+      "baseSetupFee": 350,
+      "ratePerCm2": 28,
+      "minUnitPrice": 650,
+      "materials": [
+        {
+          "id": "self-inking",
+          "label": "Self-Inking Mechanical Mount",
+          "multiplier": 1.25,
+          "finishNote": "Integrated replaceable ink pad"
+        },
+        {
+          "id": "beech-wood",
+          "label": "Turned Beech Wood Handle",
+          "multiplier": 1,
+          "finishNote": "Boutique desk block"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "70 x 35 mm (Address)",
+          "widthMm": 70,
+          "heightMm": 35
+        },
+        {
+          "label": "100 x 70 mm (Box Stamp)",
+          "widthMm": 100,
+          "heightMm": 70
+        }
+      ]
+    },
+    {
+      "id": "prod-trophy",
+      "divisionId": "div-trophies",
+      "divisionSlug": "trophies",
+      "slug": "architectural-trophy",
+      "name": "Custom Engraved Trophy",
+      "description": "Bespoke event podium awards with variable winner/category engraving.",
+      "minWidthMm": 80,
+      "maxWidthMm": 220,
+      "minHeightMm": 120,
+      "maxHeightMm": 320,
+      "defaultWidthMm": 140,
+      "defaultHeightMm": 210,
+      "bleedMm": 2,
+      "safeMarginMm": 6,
+      "outputDpi": 300,
+      "supportsCsvMerge": true,
+      "baseSetupFee": 1500,
+      "ratePerCm2": 5.5,
+      "minUnitPrice": 1150,
+      "materials": [
+        {
+          "id": "bamboo-12mm",
+          "label": "12mm Carbonised Bamboo",
+          "multiplier": 1,
+          "finishNote": "Deep laser etch + timber plinth"
+        },
+        {
+          "id": "acrylic-10mm",
+          "label": "10mm Optical Cast Acrylic",
+          "multiplier": 1.25,
+          "finishNote": "Flame-polished chamfer"
+        },
+        {
+          "id": "brushed-alloy",
+          "label": "Brushed Alloy + Walnut Base",
+          "multiplier": 1.45,
+          "finishNote": "UV print + anodised face"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "140 x 210 mm (Podium)",
+          "widthMm": 140,
+          "heightMm": 210
+        },
+        {
+          "label": "160 x 260 mm (Grand Prix)",
+          "widthMm": 160,
+          "heightMm": 260
+        }
+      ]
+    },
+    {
+      "id": "prod-laser",
+      "divisionId": "div-laser",
+      "divisionSlug": "laser-cut-work",
+      "slug": "laser-cut-panel",
+      "name": "Precision Laser-Cut Plate",
+      "description": "Custom vector signage, equipment plates & batch-numbered tags.",
+      "minWidthMm": 30,
+      "maxWidthMm": 600,
+      "minHeightMm": 30,
+      "maxHeightMm": 400,
+      "defaultWidthMm": 180,
+      "defaultHeightMm": 90,
+      "bleedMm": 0,
+      "safeMarginMm": 4,
+      "outputDpi": 300,
+      "supportsCsvMerge": true,
+      "baseSetupFee": 850,
+      "ratePerCm2": 1.6,
+      "minUnitPrice": 140,
+      "materials": [
+        {
+          "id": "birch-3mm",
+          "label": "3mm Baltic Birch Ply",
+          "multiplier": 1,
+          "finishNote": "Clean kerf finish"
+        },
+        {
+          "id": "matte-acrylic-3mm",
+          "label": "3mm Matte Black Acrylic",
+          "multiplier": 1.2,
+          "finishNote": "Satin architectural edge"
+        },
+        {
+          "id": "anodised-alu",
+          "label": "1.5mm Anodised Aluminium",
+          "multiplier": 1.45,
+          "finishNote": "Industrial fibre mark"
+        }
+      ],
+      "sizePresets": [
+        {
+          "label": "180 x 90 mm (Workshop Sign)",
+          "widthMm": 180,
+          "heightMm": 90
+        },
+        {
+          "label": "80 x 40 mm (Asset Tag)",
+          "widthMm": 80,
+          "heightMm": 40
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-custom-vinyl-sticker",
+      "productId": "prod-sticker",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-tyvek-race-bib",
+      "productId": "prod-bib",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 12,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-enduro-mtb-plate",
+      "productId": "prod-mtb",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#141413",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 14,
+            "yMm": 14,
+            "widthMm": 167,
+            "heightMm": 77,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#FFFFFF",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 14,
+            "yMm": 105,
+            "widthMm": 167,
+            "heightMm": 38.5,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#ECC269",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-custom-rubber-stamp",
+      "productId": "prod-stamp",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 6,
+            "yMm": 6,
+            "widthMm": 58,
+            "heightMm": 15.4,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 6,
+            "yMm": 21,
+            "widthMm": 58,
+            "heightMm": 7.7,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-architectural-trophy",
+      "productId": "prod-trophy",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 10,
+            "yMm": 10,
+            "widthMm": 120,
+            "heightMm": 92.4,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 10,
+            "yMm": 126,
+            "widthMm": 120,
+            "heightMm": 46.2,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-laser-cut-panel",
+      "productId": "prod-laser",
+      "name": "Standard Editorial Grid",
+      "category": "Default",
+      "canvasSpec": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 164,
+            "heightMm": 39.6,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 8,
+            "yMm": 54,
+            "widthMm": 164,
+            "heightMm": 19.8,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tpl-323fed3a",
+      "productId": "prod-bib",
+      "name": "Sage Trail Special",
+      "category": "Custom",
+      "canvasSpec": {
+        "backgroundColor": "#ECC269",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 12,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 56,
+            "minFontSizePt": 8,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "RIDER NAME · CLASS",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "divisionId": "div-labels",
+      "divisionSlug": "labels-stickers",
+      "divisionName": "Labels & Stickers",
+      "title": "Field & Fern Coffee Pouch Seal",
+      "clientLabel": "Field & Fern Roasters",
+      "specsSummary": "90 x 55mm · Matte Vinyl · 1,500 pcs",
+      "imageUrl": "/src/assets/images/gallery_labels_stickers_1796667014201.jpg",
+      "accentHex": "#C82D1B",
+      "sortOrder": 1
+    },
+    {
+      "id": "gal-2",
+      "divisionId": "div-race",
+      "divisionSlug": "race-event-numbers",
+      "divisionName": "Race & Event Numbers",
+      "title": "Wild Peak Trail Marathon Series",
+      "clientLabel": "Peak Trail Collective",
+      "specsSummary": "210 x 148mm · Tyvek 105g · 850 CSV Merged",
+      "imageUrl": "/src/assets/images/gallery_race_numbers_1796667014631.jpg",
+      "accentHex": "#B47B18",
+      "sortOrder": 2
+    },
+    {
+      "id": "gal-3",
+      "divisionId": "div-mtb",
+      "divisionSlug": "mtb-boards",
+      "divisionName": "MTB Boards",
+      "title": "Whistler Stage Enduro Plate",
+      "clientLabel": "Northshore Gravity",
+      "specsSummary": "195 x 175mm · 1mm Polyprop · 420 Riders",
+      "imageUrl": "/src/assets/images/gallery_mtb_boards_1796667014631.jpg",
+      "accentHex": "#141413",
+      "sortOrder": 3
+    },
+    {
+      "id": "gal-4",
+      "divisionId": "div-stamps",
+      "divisionSlug": "stamps",
+      "divisionName": "Stamps",
+      "title": "Kraft Mailer Packaging Stamp",
+      "clientLabel": "Oak & Pine Stationery",
+      "specsSummary": "100 x 70mm · Beech Mount · 600 DPI Die",
+      "imageUrl": "/src/assets/images/gallery_stamps_1796667014559.jpg",
+      "accentHex": "#855E10",
+      "sortOrder": 4
+    },
+    {
+      "id": "gal-5",
+      "divisionId": "div-trophies",
+      "divisionSlug": "trophies",
+      "divisionName": "Trophies",
+      "title": "Architectural Podium Monolith",
+      "clientLabel": "Cityscape Design Prize",
+      "specsSummary": "140 x 210mm · 12mm Bamboo + Alloy · 18 pcs",
+      "imageUrl": "/src/assets/images/gallery_trophies_1796667016479.jpg",
+      "accentHex": "#C82D1B",
+      "sortOrder": 5
+    },
+    {
+      "id": "gal-6",
+      "divisionId": "div-laser",
+      "divisionSlug": "laser-cut-work",
+      "divisionName": "Laser-Cut Work",
+      "title": "Fabrication Bay & Asset Tags",
+      "clientLabel": "Foundry Engineering",
+      "specsSummary": "180 x 90mm · Matte Black Acrylic · 64 Plates",
+      "imageUrl": "/src/assets/images/gallery_laser_cut_1796667017529.jpg",
+      "accentHex": "#232320",
+      "sortOrder": 6
+    }
+  ],
+  "savedDesigns": [
+    {
+      "id": "des-seed-1",
+      "userId": "usr-demo-customer",
+      "productId": "prod-bib",
+      "productName": "Variable-Data Race Bib",
+      "divisionSlug": "race-event-numbers",
+      "title": "Wild Peak 42K Tyvek Bib",
+      "config": {
+        "widthMm": 210,
+        "heightMm": 148,
+        "orientation": "landscape",
+        "materialId": "tyvek-105g",
+        "quantity": 120
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 12,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "csvRows": [
+        {
+          "bib_number": "042",
+          "athlete_name": "ELENA VANCE · ELITE"
+        },
+        {
+          "bib_number": "043",
+          "athlete_name": "LIAM MERCER · OPEN"
+        }
+      ],
+      "qualityScore": 100,
+      "createdAt": "2026-12-05T14:20:00.000Z"
+    },
+    {
+      "id": "des-seed-2",
+      "userId": "usr-demo-customer",
+      "productId": "prod-sticker",
+      "productName": "Parameter Vinyl Sticker",
+      "divisionSlug": "labels-stickers",
+      "title": "Field & Fern Pouch Seal",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 250
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "qualityScore": 100,
+      "createdAt": "2026-12-03T11:10:00.000Z"
+    },
+    {
+      "id": "des-029a1b11-abcf-4e7a-bc51-7d10d35fe52b",
+      "userId": "usr-demo-customer",
+      "productId": "prod-bib",
+      "productName": "Variable-Data Race Bib",
+      "divisionSlug": "race-event-numbers",
+      "title": "Variable-Data Race Bib (210x148mm)",
+      "config": {
+        "widthMm": 210,
+        "heightMm": 148,
+        "orientation": "landscape",
+        "materialId": "tyvek-105g",
+        "quantity": 3
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 8,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": [
+        {
+          "bib_number": "101",
+          "athlete_name": "MAYA LIN · PRO"
+        },
+        {
+          "bib_number": "102",
+          "athlete_name": "LIAM SCOTT · ELITE"
+        },
+        {
+          "bib_number": "103",
+          "athlete_name": "ALEKSANDRA MONTGOMERY · VET"
+        }
+      ],
+      "qualityScore": 100,
+      "createdAt": "2026-12-07T18:16:18.631Z"
+    },
+    {
+      "id": "des-17ba5983-c992-4f43-addb-ae3bd7e55575",
+      "userId": "usr-c750d78e-1b44-4eb7-a94f-3e43c15788fb",
+      "productId": "prod-sticker",
+      "productName": "Parameter Vinyl Sticker",
+      "divisionSlug": "labels-stickers",
+      "title": "Parameter Vinyl Sticker (90x55mm)",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "qualityScore": 100,
+      "createdAt": "2026-12-08T08:52:06.018Z"
+    },
+    {
+      "id": "des-e3b1815f-97ed-4298-a75c-b3b5fd35059a",
+      "userId": "usr-c750d78e-1b44-4eb7-a94f-3e43c15788fb",
+      "productId": "prod-sticker",
+      "productName": "Parameter Vinyl Sticker",
+      "divisionSlug": "labels-stickers",
+      "title": "Parameter Vinyl Sticker (90x55mm)",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "qualityScore": 100,
+      "createdAt": "2026-12-08T08:52:07.039Z"
+    },
+    {
+      "id": "des-6c4a16e4-64e9-4364-9660-6e5da2cfa619",
+      "userId": "usr-demo-customer",
+      "productId": "prod-sticker",
+      "productName": "Parameter Vinyl Sticker",
+      "divisionSlug": "labels-stickers",
+      "title": "Parameter Vinyl Sticker (90x55mm)",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "qualityScore": 100,
+      "createdAt": "2026-12-09T10:06:04.035Z"
+    },
+    {
+      "id": "des-fbe4bc45-a042-4903-8433-c701cec7450b",
+      "userId": "usr-demo-customer",
+      "productId": "prod-sticker",
+      "productName": "Parameter Vinyl Sticker",
+      "divisionSlug": "labels-stickers",
+      "title": "Parameter Vinyl Sticker (90x55mm)",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "qualityScore": 100,
+      "createdAt": "2026-12-09T10:07:47.282Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-seed-1003",
+      "orderNumber": "PR-2026-1003",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "PRODUCTION",
+      "paymentStatus": "paid",
+      "currency": "INR",
+      "subtotalExVat": 9826.45,
+      "discountRate": 0.15,
+      "discountAmount": 1566.43,
+      "vatRate": 0.18,
+      "vatAmount": 1768.76,
+      "totalIncVat": 11595.21,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@digitalheroes.io"
+        },
+        "Date": "2026-12-06",
+        "DueDate": "2026-12-20",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1003",
+        "LineItems": [
+          {
+            "Description": "Variable-Data Race Bib (210x148mm)",
+            "Quantity": 120,
+            "UnitAmount": 81.8871,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 1768.76
+          }
+        ]
+      },
+      "approvedProofVersionId": "prf-seed-1003-v1",
+      "filesUnlocked": true,
+      "createdAt": "2026-12-06T10:30:00.000Z",
+      "updatedAt": "2026-12-07T18:15:20.791Z"
+    },
+    {
+      "id": "ord-seed-1002",
+      "orderNumber": "PR-2026-1002",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "PRODUCTION",
+      "paymentStatus": "paid",
+      "currency": "INR",
+      "subtotalExVat": 7739.38,
+      "discountRate": 0.22,
+      "discountAmount": 2041.87,
+      "vatRate": 0.18,
+      "vatAmount": 1393.09,
+      "totalIncVat": 9132.47,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@digitalheroes.io"
+        },
+        "Date": "2026-12-04",
+        "DueDate": "2026-12-18",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1002",
+        "LineItems": [
+          {
+            "Description": "Parameter Vinyl Sticker (90x55mm)",
+            "Quantity": 250,
+            "UnitAmount": 30.9575,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 1393.09
+          }
+        ]
+      },
+      "approvedProofVersionId": "prf-seed-1002-v1",
+      "filesUnlocked": true,
+      "createdAt": "2026-12-04T15:00:00.000Z",
+      "updatedAt": "2026-12-04T16:12:00.000Z"
+    },
+    {
+      "id": "ord-seed-1001",
+      "orderNumber": "PR-2026-1001",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "COMPLETED",
+      "paymentStatus": "paid",
+      "currency": "INR",
+      "subtotalExVat": 13444.05,
+      "discountRate": 0.08,
+      "discountAmount": 1064.7,
+      "vatRate": 0.18,
+      "vatAmount": 2419.93,
+      "totalIncVat": 15863.98,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@digitalheroes.io"
+        },
+        "Date": "2026-12-01",
+        "DueDate": "2026-12-15",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1001",
+        "LineItems": [
+          {
+            "Description": "Enduro / DH MTB Board (195x175mm)",
+            "Quantity": 60,
+            "UnitAmount": 224.0675,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 2419.93
+          }
+        ]
+      },
+      "approvedProofVersionId": "prf-seed-1001-v1",
+      "filesUnlocked": true,
+      "createdAt": "2026-12-01T11:20:00.000Z",
+      "updatedAt": "2026-12-02T17:45:00.000Z"
+    },
+    {
+      "id": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "orderNumber": "PR-2026-1004",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "PRODUCTION",
+      "paymentStatus": "paid",
+      "currency": "INR",
+      "subtotalExVat": 1211.07,
+      "discountRate": 0,
+      "discountAmount": 0,
+      "vatRate": 0.18,
+      "vatAmount": 217.99,
+      "totalIncVat": 1429.06,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@digitalheroes.io"
+        },
+        "Date": "2026-12-07",
+        "DueDate": "2026-12-21",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1004",
+        "LineItems": [
+          {
+            "Description": "Variable-Data Race Bib (210x148mm)",
+            "Quantity": 3,
+            "UnitAmount": 403.69,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 217.99
+          }
+        ]
+      },
+      "approvedProofVersionId": "prf-ce9f4bb9-4939-4385-9d0e-48d80830b592",
+      "filesUnlocked": true,
+      "createdAt": "2026-12-07T18:16:18.631Z",
+      "updatedAt": "2026-12-07T18:43:05.932Z"
+    },
+    {
+      "id": "ord-9daf66aa-8ba7-4b72-bcb8-d0fae0c2e6b9",
+      "orderNumber": "PR-2026-1005",
+      "userId": "usr-c750d78e-1b44-4eb7-a94f-3e43c15788fb",
+      "customerEmail": "testcust_1796719925449@example.com",
+      "customerName": "Alex Customer",
+      "status": "PROOF",
+      "paymentStatus": "paid",
+      "currency": "INR",
+      "subtotalExVat": 3655.63,
+      "discountRate": 0.15,
+      "discountAmount": 556.87,
+      "vatRate": 0.18,
+      "vatAmount": 658.01,
+      "totalIncVat": 4313.64,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Alex Customer",
+          "EmailAddress": "testcust_1796719925449@example.com"
+        },
+        "Date": "2026-12-08",
+        "DueDate": "2026-12-22",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1005",
+        "LineItems": [
+          {
+            "Description": "Parameter Vinyl Sticker (90x55mm)",
+            "Quantity": 100,
+            "UnitAmount": 36.5563,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 658.01
+          }
+        ]
+      },
+      "approvedProofVersionId": null,
+      "filesUnlocked": false,
+      "createdAt": "2026-12-08T08:52:07.039Z",
+      "updatedAt": "2026-12-08T08:52:07.039Z"
+    },
+    {
+      "id": "ord-d924c162-ad86-4e98-81cc-9b07cf28d92c",
+      "orderNumber": "PR-2026-1006",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "PROOF",
+      "paymentStatus": "paid",
+      "paymentGateway": "demo",
+      "paymentId": null,
+      "razorpayOrderId": null,
+      "currency": "INR",
+      "subtotalExVat": 3655.63,
+      "discountRate": 0.15,
+      "discountAmount": 556.87,
+      "vatRate": 0.18,
+      "vatAmount": 658.01,
+      "totalIncVat": 4313.64,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@pressora.in"
+        },
+        "Date": "2026-12-09",
+        "DueDate": "2026-12-23",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1006",
+        "LineItems": [
+          {
+            "Description": "Parameter Vinyl Sticker (90x55mm, Matte Polymeric Vinyl)",
+            "Quantity": 100,
+            "UnitAmount": 36.5563,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 658.01
+          }
+        ]
+      },
+      "approvedProofVersionId": null,
+      "filesUnlocked": false,
+      "createdAt": "2026-12-09T10:06:04.035Z",
+      "updatedAt": "2026-12-09T10:06:06.202Z"
+    },
+    {
+      "id": "ord-1f0d6ac0-5327-4ae6-9882-1fd5190c210f",
+      "orderNumber": "PR-2026-1007",
+      "userId": "usr-demo-customer",
+      "customerEmail": "customer@pressora.in",
+      "customerName": "Elena Vance",
+      "status": "PROOF",
+      "paymentStatus": "paid",
+      "paymentGateway": "demo",
+      "paymentId": null,
+      "razorpayOrderId": null,
+      "currency": "INR",
+      "subtotalExVat": 3655.63,
+      "discountRate": 0.15,
+      "discountAmount": 556.87,
+      "vatRate": 0.18,
+      "vatAmount": 658.01,
+      "totalIncVat": 4313.64,
+      "xeroPayload": {
+        "Type": "ACCREC",
+        "Contact": {
+          "Name": "Elena Vance",
+          "EmailAddress": "customer@pressora.in"
+        },
+        "Date": "2026-12-09",
+        "DueDate": "2026-12-23",
+        "LineAmountTypes": "Exclusive",
+        "Status": "AUTHORISED",
+        "CurrencyCode": "INR",
+        "Reference": "PR-2026-1007",
+        "LineItems": [
+          {
+            "Description": "Parameter Vinyl Sticker (90x55mm, Matte Polymeric Vinyl)",
+            "Quantity": 100,
+            "UnitAmount": 36.5563,
+            "AccountCode": "200",
+            "TaxType": "VAT",
+            "TaxAmount": 658.01
+          }
+        ]
+      },
+      "approvedProofVersionId": null,
+      "filesUnlocked": false,
+      "createdAt": "2026-12-09T10:07:47.282Z",
+      "updatedAt": "2026-12-09T10:07:49.723Z"
+    }
+  ],
+  "orderItems": [
+    {
+      "id": "oi-1003",
+      "orderId": "ord-seed-1003",
+      "productId": "prod-bib",
+      "savedDesignId": "des-seed-1",
+      "divisionSlug": "race-event-numbers",
+      "productName": "Variable-Data Race Bib",
+      "config": {
+        "widthMm": 210,
+        "heightMm": 148,
+        "orientation": "landscape",
+        "materialId": "tyvek-105g",
+        "quantity": 120
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 12,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "csvRows": [
+        {
+          "bib_number": "042",
+          "athlete_name": "ELENA VANCE · ELITE"
+        },
+        {
+          "bib_number": "043",
+          "athlete_name": "LIAM MERCER · OPEN"
+        }
+      ],
+      "unitPriceExVat": 73.9704,
+      "lineTotalExVat": 9826.45
+    },
+    {
+      "id": "oi-1002",
+      "orderId": "ord-seed-1002",
+      "productId": "prod-sticker",
+      "savedDesignId": "des-seed-2",
+      "divisionSlug": "labels-stickers",
+      "productName": "Parameter Vinyl Sticker",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 250
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "unitPriceExVat": 28.9575,
+      "lineTotalExVat": 7739.38
+    },
+    {
+      "id": "oi-1001",
+      "orderId": "ord-seed-1001",
+      "productId": "prod-mtb",
+      "divisionSlug": "mtb-boards",
+      "productName": "Enduro / DH MTB Board",
+      "config": {
+        "widthMm": 195,
+        "heightMm": 175,
+        "orientation": "landscape",
+        "materialId": "polyprop-1mm",
+        "quantity": 60
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#1B2E2E",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "042",
+            "xMm": 14,
+            "yMm": 14,
+            "widthMm": 167,
+            "heightMm": 77,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#FAF7F2",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "ELENA VANCE · ELITE",
+            "xMm": 14,
+            "yMm": 105,
+            "widthMm": 167,
+            "heightMm": 38.5,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#E3EDE4",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "unitPriceExVat": 204.0675,
+      "lineTotalExVat": 13444.05
+    },
+    {
+      "id": "oi-11941b6e-1191-4375-bd34-1073870bb101",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "productId": "prod-bib",
+      "savedDesignId": "des-029a1b11-abcf-4e7a-bc51-7d10d35fe52b",
+      "divisionSlug": "race-event-numbers",
+      "productName": "Variable-Data Race Bib",
+      "config": {
+        "widthMm": 210,
+        "heightMm": 148,
+        "orientation": "landscape",
+        "materialId": "tyvek-105g",
+        "quantity": 3
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "bib_number",
+            "text": "099",
+            "xMm": 8,
+            "yMm": 12,
+            "widthMm": 186,
+            "heightMm": 65.1,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 64,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 96,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "athlete_name",
+            "text": "MAYA LIN · PRO",
+            "xMm": 12,
+            "yMm": 88.8,
+            "widthMm": 186,
+            "heightMm": 32.6,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": [
+        {
+          "bib_number": "099",
+          "athlete_name": "MAYA LIN · PRO"
+        },
+        {
+          "bib_number": "102",
+          "athlete_name": "LIAM SCOTT · ELITE"
+        },
+        {
+          "bib_number": "103",
+          "athlete_name": "ALEKSANDRA MONTGOMERY · VET"
+        }
+      ],
+      "unitPriceExVat": 87.024,
+      "lineTotalExVat": 1211.07
+    },
+    {
+      "id": "oi-fabb56ad-b878-4919-abd5-001bdcbef816",
+      "orderId": "ord-9daf66aa-8ba7-4b72-bcb8-d0fae0c2e6b9",
+      "productId": "prod-sticker",
+      "savedDesignId": "des-e3b1815f-97ed-4298-a75c-b3b5fd35059a",
+      "divisionSlug": "labels-stickers",
+      "productName": "Parameter Vinyl Sticker",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FAF7F2",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#171717",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#467351",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "unitPriceExVat": 31.5562,
+      "lineTotalExVat": 3655.63
+    },
+    {
+      "id": "oi-3cb04e11-caef-4083-bf0e-a897b67165ec",
+      "orderId": "ord-d924c162-ad86-4e98-81cc-9b07cf28d92c",
+      "productId": "prod-sticker",
+      "savedDesignId": "des-6c4a16e4-64e9-4364-9660-6e5da2cfa619",
+      "divisionSlug": "labels-stickers",
+      "productName": "Parameter Vinyl Sticker",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "unitPriceExVat": 31.5562,
+      "lineTotalExVat": 3655.63
+    },
+    {
+      "id": "oi-87202553-da67-4278-a0d2-e9c4ea10ea3d",
+      "orderId": "ord-1f0d6ac0-5327-4ae6-9882-1fd5190c210f",
+      "productId": "prod-sticker",
+      "savedDesignId": "des-fbe4bc45-a042-4903-8433-c701cec7450b",
+      "divisionSlug": "labels-stickers",
+      "productName": "Parameter Vinyl Sticker",
+      "config": {
+        "widthMm": 90,
+        "heightMm": 55,
+        "orientation": "landscape",
+        "materialId": "vinyl-matte",
+        "quantity": 100
+      },
+      "artworkMode": "designer",
+      "designJson": {
+        "backgroundColor": "#FFFFFF",
+        "elements": [
+          {
+            "id": "el-title",
+            "type": "text",
+            "variableKey": "headline",
+            "text": "FIELD & FERN",
+            "xMm": 8,
+            "yMm": 8,
+            "widthMm": 74,
+            "heightMm": 24.2,
+            "fontFamily": "PlusJakartaSans-Bold",
+            "fontSizePt": 20,
+            "minFontSizePt": 10,
+            "maxFontSizePt": 44,
+            "baseTrackingEm": 0,
+            "minTrackingEm": -0.05,
+            "shrinkToFit": true,
+            "color": "#141413",
+            "align": "center",
+            "rotation": 0
+          },
+          {
+            "id": "el-sub",
+            "type": "text",
+            "variableKey": "subtitle",
+            "text": "ARTISAN ROAST · BATCH 2026",
+            "xMm": 8,
+            "yMm": 33,
+            "widthMm": 74,
+            "heightMm": 12.1,
+            "fontFamily": "JetBrainsMono-Regular",
+            "fontSizePt": 11,
+            "minFontSizePt": 7,
+            "maxFontSizePt": 18,
+            "baseTrackingEm": 0.08,
+            "minTrackingEm": 0,
+            "shrinkToFit": true,
+            "color": "#C82D1B",
+            "align": "center",
+            "rotation": 0
+          }
+        ]
+      },
+      "uploadedFileName": "",
+      "uploadedFilePath": null,
+      "csvRows": null,
+      "unitPriceExVat": 31.5562,
+      "lineTotalExVat": 3655.63
+    }
+  ],
+  "proofVersions": [
+    {
+      "id": "prf-seed-1003-v1",
+      "orderId": "ord-seed-1003",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "approved",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2551\" height=\"1819\" viewBox=\"0 0 2551 1819\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"1275.59\" y=\"422.50\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"266.67\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 1275.59 561.61)\">042</text>\n  <text x=\"1275.59\" y=\"1126.42\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 1275.59 1276.77)\">ELENA VANCE · ELITE</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"2480.31\" height=\"1748.03\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Initial proof generated automatically from CSV roster (2 rows previewed).",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-06T10:30:05.000Z"
+    },
+    {
+      "id": "prf-seed-1002-v1",
+      "orderId": "ord-seed-1002",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "approved",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1134\" height=\"720\" viewBox=\"0 0 1134 720\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"566.93\" y=\"206.59\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"83.33\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 566.93 272.83)\">FIELD &amp; FERN</text>\n  <text x=\"566.93\" y=\"467.36\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 566.93 496.65)\">ARTISAN ROAST · BATCH 2026</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"1062.99\" height=\"649.61\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-04T15:00:05.000Z"
+    },
+    {
+      "id": "prf-seed-1001-v1",
+      "orderId": "ord-seed-1001",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "approved",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2421\" height=\"2185\" viewBox=\"0 0 2421 2185\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#1B2E2E\" />\n  <text x=\"1210.63\" y=\"469.74\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"266.67\" fill=\"#FAF7F2\" letter-spacing=\"0em\" transform=\"rotate(0 1210.63 679.13)\">118</text>\n  <text x=\"1210.63\" y=\"1341.38\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#E3EDE4\" letter-spacing=\"0.08em\" transform=\"rotate(0 1210.63 1526.57)\">NORTHSHORE GRAVITY</text>\n  <rect x=\"59.06\" y=\"59.06\" width=\"2303.15\" height=\"2066.93\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-01T11:20:05.000Z"
+    },
+    {
+      "id": "prf-ae96048a-c170-4232-8a39-75f7ed277d81",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "changes_requested",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2551\" height=\"1819\" viewBox=\"0 0 2551 1819\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"1228.35\" y=\"422.50\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"266.67\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 1228.35 561.61)\">101</text>\n  <text x=\"1275.59\" y=\"1126.42\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 1275.59 1276.77)\">MAYA LIN · PRO</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"2480.31\" height=\"1748.03\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Update rider number to 099",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-07T18:16:18.631Z"
+    },
+    {
+      "id": "prf-5bfcb337-8f36-4c7a-976a-5774ce8dd078",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "versionNumber": 2,
+      "versionLabel": "v2",
+      "status": "superseded",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2551\" height=\"1819\" viewBox=\"0 0 2551 1819\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"1228.35\" y=\"422.50\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"266.67\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 1228.35 561.61)\">101</text>\n  <text x=\"1275.59\" y=\"1126.42\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 1275.59 1276.77)\">MAYA LIN · PRO</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"2480.31\" height=\"1748.03\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Updated bib number to 099 per request",
+      "createdBy": "usr-demo-admin",
+      "createdAt": "2026-12-07T18:40:46.995Z"
+    },
+    {
+      "id": "prf-ce9f4bb9-4939-4385-9d0e-48d80830b592",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "versionNumber": 3,
+      "versionLabel": "v3",
+      "status": "approved",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2551\" height=\"1819\" viewBox=\"0 0 2551 1819\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"1228.35\" y=\"422.50\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, system-ui, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"266.67\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 1228.35 561.61)\">099</text>\n  <text x=\"1275.59\" y=\"1126.42\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 1275.59 1276.77)\">MAYA LIN · PRO</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"2480.31\" height=\"1748.03\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Confirmed bib number updated to 099",
+      "createdBy": "usr-demo-admin",
+      "createdAt": "2026-12-07T18:42:39.274Z"
+    },
+    {
+      "id": "prf-c51943d8-9392-45dc-a315-5e86a5dd7f87",
+      "orderId": "ord-9daf66aa-8ba7-4b72-bcb8-d0fae0c2e6b9",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "pending",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1134\" height=\"720\" viewBox=\"0 0 1134 720\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FAF7F2\" />\n  <text x=\"566.93\" y=\"206.59\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, &quot;Liberation Sans&quot;, &quot;DejaVu Sans&quot;, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"83.33\" fill=\"#171717\" letter-spacing=\"0em\" transform=\"rotate(0 566.93 272.83)\">FIELD &amp; FERN</text>\n  <text x=\"566.93\" y=\"467.36\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, &quot;Liberation Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#467351\" letter-spacing=\"0.08em\" transform=\"rotate(0 566.93 496.65)\">ARTISAN ROAST · BATCH 2026</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"1062.99\" height=\"649.61\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Initial digital proof ready for sign-off.",
+      "createdBy": "usr-c750d78e-1b44-4eb7-a94f-3e43c15788fb",
+      "createdAt": "2026-12-08T08:52:07.039Z"
+    },
+    {
+      "id": "prf-7fc3ac5d-b915-4853-948b-27839e8bd384",
+      "orderId": "ord-d924c162-ad86-4e98-81cc-9b07cf28d92c",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "pending",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1134\" height=\"720\" viewBox=\"0 0 1134 720\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FFFFFF\" />\n  <text x=\"566.93\" y=\"206.59\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, &quot;Liberation Sans&quot;, &quot;DejaVu Sans&quot;, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"83.33\" fill=\"#141413\" letter-spacing=\"0em\" transform=\"rotate(0 566.93 272.83)\">FIELD &amp; FERN</text>\n  <text x=\"566.93\" y=\"467.36\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, &quot;Liberation Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#C82D1B\" letter-spacing=\"0.08em\" transform=\"rotate(0 566.93 496.65)\">ARTISAN ROAST · BATCH 2026</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"1062.99\" height=\"649.61\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Initial digital proof ready for sign-off.",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-09T10:06:04.035Z"
+    },
+    {
+      "id": "prf-8d82b270-8a3e-4b78-ad86-66765559dc89",
+      "orderId": "ord-1f0d6ac0-5327-4ae6-9882-1fd5190c210f",
+      "versionNumber": 1,
+      "versionLabel": "v1",
+      "status": "pending",
+      "previewSvg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1134\" height=\"720\" viewBox=\"0 0 1134 720\">\n  <rect width=\"100%\" height=\"100%\" fill=\"#FFFFFF\" />\n  <text x=\"566.93\" y=\"206.59\" text-anchor=\"middle\" font-family=\"&quot;Plus Jakarta Sans&quot;, &quot;Liberation Sans&quot;, &quot;DejaVu Sans&quot;, sans-serif\" font-style=\"normal\" font-weight=\"700\" font-size=\"83.33\" fill=\"#141413\" letter-spacing=\"0em\" transform=\"rotate(0 566.93 272.83)\">FIELD &amp; FERN</text>\n  <text x=\"566.93\" y=\"467.36\" text-anchor=\"middle\" font-family=\"&quot;JetBrains Mono&quot;, &quot;Liberation Mono&quot;, monospace\" font-style=\"normal\" font-weight=\"500\" font-size=\"45.83\" fill=\"#C82D1B\" letter-spacing=\"0.08em\" transform=\"rotate(0 566.93 496.65)\">ARTISAN ROAST · BATCH 2026</text>\n  <rect x=\"35.43\" y=\"35.43\" width=\"1062.99\" height=\"649.61\" fill=\"none\" stroke=\"#171717\" stroke-opacity=\"0.25\" stroke-dasharray=\"6 4\" stroke-width=\"1.5\" />\n</svg>",
+      "revisionNotes": "Initial digital proof ready for sign-off.",
+      "createdBy": "usr-demo-customer",
+      "createdAt": "2026-12-09T10:07:47.282Z"
+    }
+  ],
+  "proofApprovals": [
+    {
+      "id": "pa-1002",
+      "orderId": "ord-seed-1002",
+      "proofVersionId": "prf-seed-1002-v1",
+      "userId": "usr-demo-customer",
+      "action": "approved",
+      "comment": "Colors and trim crop verified.",
+      "createdAt": "2026-12-04T16:12:00.000Z"
+    },
+    {
+      "id": "pa-1001",
+      "orderId": "ord-seed-1001",
+      "proofVersionId": "prf-seed-1001-v1",
+      "userId": "usr-demo-customer",
+      "action": "approved",
+      "comment": "Approved for fork-mount press run.",
+      "createdAt": "2026-12-01T12:05:00.000Z"
+    },
+    {
+      "id": "pa-ecf186f8-f10d-4a80-b819-46b16202e560",
+      "orderId": "ord-seed-1003",
+      "proofVersionId": "prf-seed-1003-v1",
+      "userId": "usr-demo-customer",
+      "action": "approved",
+      "comment": null,
+      "createdAt": "2026-12-07T18:15:20.791Z"
+    },
+    {
+      "id": "pa-e81f34ed-c36b-42a6-a568-10ac730f76c3",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "proofVersionId": "prf-ae96048a-c170-4232-8a39-75f7ed277d81",
+      "userId": "usr-demo-customer",
+      "action": "changes_requested",
+      "comment": "Update rider number to 099",
+      "createdAt": "2026-12-07T18:39:47.345Z"
+    },
+    {
+      "id": "pa-f129f71e-f8f9-438a-8c4e-382e55294751",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "proofVersionId": "prf-ce9f4bb9-4939-4385-9d0e-48d80830b592",
+      "userId": "usr-demo-customer",
+      "action": "approved",
+      "comment": null,
+      "createdAt": "2026-12-07T18:43:05.932Z"
+    }
+  ],
+  "printOutputs": [
+    {
+      "id": "po-1002",
+      "orderId": "ord-seed-1002",
+      "outputFolderName": "DH-2026-1002_labels-stickers_2026-12-07_Output",
+      "zipFilePath": "/app/applet/.data/storage/production-files/DH-2026-1002_labels-stickers_2026-12-07_Output.zip",
+      "manifest": [
+        {
+          "rowIndex": 1,
+          "files": [
+            "DH-2026-1002_300DPI.pdf",
+            "DH-2026-1002_300DPI.svg"
+          ]
+        }
+      ],
+      "rowCount": 1,
+      "generatedAt": "2026-12-04T16:12:02.000Z"
+    },
+    {
+      "id": "po-1001",
+      "orderId": "ord-seed-1001",
+      "outputFolderName": "DH-2026-1001_mtb-boards_2026-12-07_Output",
+      "zipFilePath": "/app/applet/.data/storage/production-files/DH-2026-1001_mtb-boards_2026-12-07_Output.zip",
+      "manifest": [
+        {
+          "rowIndex": 1,
+          "files": [
+            "DH-2026-1001_300DPI.pdf",
+            "DH-2026-1001_300DPI.svg"
+          ]
+        }
+      ],
+      "rowCount": 1,
+      "generatedAt": "2026-12-01T12:05:04.000Z"
+    },
+    {
+      "id": "po-3ec42650-dcc9-4518-a648-52152dc489d2",
+      "orderId": "ord-seed-1003",
+      "outputFolderName": "PR-2026-1003_race-event-numbers_2026-12-07_Output",
+      "zipFilePath": "/app/applet/.data/storage/production-files/PR-2026-1003_race-event-numbers_2026-12-07_Output.zip",
+      "manifest": [
+        {
+          "rowIndex": 1,
+          "files": [
+            "DH-2026-1003_ROW_0001_300DPI.pdf",
+            "DH-2026-1003_ROW_0001_300DPI.svg"
+          ]
+        },
+        {
+          "rowIndex": 2,
+          "files": [
+            "DH-2026-1003_ROW_0002_300DPI.pdf",
+            "DH-2026-1003_ROW_0002_300DPI.svg"
+          ]
+        }
+      ],
+      "rowCount": 2,
+      "generatedAt": "2026-12-07T18:15:20.791Z"
+    },
+    {
+      "id": "po-ee9761ac-cff6-48c0-84ff-6f512f0b117a",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "outputFolderName": "PR-2026-1004_race-event-numbers_2026-12-07_Output",
+      "zipFilePath": "/app/applet/.data/storage/production-files/PR-2026-1004_race-event-numbers_2026-12-07_Output.zip",
+      "manifest": [
+        {
+          "rowIndex": 1,
+          "files": [
+            "DH-2026-1004_ROW_0001_300DPI.pdf",
+            "DH-2026-1004_ROW_0001_300DPI.svg",
+            "DH-2026-1004_ROW_0001_300DPI.png"
+          ],
+          "widthPx": 2551,
+          "heightPx": 1819,
+          "pngDpi": 300
+        },
+        {
+          "rowIndex": 2,
+          "files": [
+            "DH-2026-1004_ROW_0002_300DPI.pdf",
+            "DH-2026-1004_ROW_0002_300DPI.svg",
+            "DH-2026-1004_ROW_0002_300DPI.png"
+          ],
+          "widthPx": 2551,
+          "heightPx": 1819,
+          "pngDpi": 300
+        },
+        {
+          "rowIndex": 3,
+          "files": [
+            "DH-2026-1004_ROW_0003_300DPI.pdf",
+            "DH-2026-1004_ROW_0003_300DPI.svg",
+            "DH-2026-1004_ROW_0003_300DPI.png"
+          ],
+          "widthPx": 2551,
+          "heightPx": 1819,
+          "pngDpi": 300
+        }
+      ],
+      "rowCount": 3,
+      "generatedAt": "2026-12-07T18:59:47.932Z"
+    }
+  ],
+  "emailLogs": [
+    {
+      "id": "eml-1",
+      "orderId": "ord-seed-1003",
+      "recipient": "customer@pressora.in",
+      "subject": "Order PR-2026-1003 received — Proof v1 ready for review",
+      "eventType": "PROOF_READY",
+      "status": "dispatched",
+      "createdAt": "2026-12-06T10:30:06.000Z"
+    },
+    {
+      "id": "eml-2",
+      "orderId": "ord-seed-1002",
+      "recipient": "customer@pressora.in",
+      "subject": "PR-2026-1002 — v1 approved & queued for production",
+      "eventType": "PROOF_APPROVED",
+      "status": "dispatched",
+      "createdAt": "2026-12-04T16:12:03.000Z"
+    },
+    {
+      "id": "eml-2b4cd597-b54f-4a63-ae6a-b35f0b5d58bf",
+      "orderId": "ord-seed-1003",
+      "recipient": "customer@pressora.in",
+      "subject": "PR-2026-1003 — v1 approved & queued for production",
+      "eventType": "PROOF_APPROVED",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:15:20.791Z"
+    },
+    {
+      "id": "eml-ca814f8a-e635-4523-a7a8-0e015bd5b859",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "recipient": "customer@pressora.in",
+      "subject": "Order PR-2026-1004 received — Proof v1 ready for review",
+      "eventType": "PROOF_READY",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:16:18.631Z"
+    },
+    {
+      "id": "eml-2de2743f-c40b-434c-a47b-352970ba008b",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "recipient": "workshop@pressora.in",
+      "subject": "PR-2026-1004 — Changes requested on v1",
+      "eventType": "CHANGES_REQUESTED",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:39:47.345Z"
+    },
+    {
+      "id": "eml-b4ecb10c-4527-4785-a75a-b390d9fa7a5b",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "recipient": "customer@pressora.in",
+      "subject": "PR-2026-1004 — Revised Proof v2 ready for review",
+      "eventType": "PROOF_READY",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:40:46.995Z"
+    },
+    {
+      "id": "eml-9e6b673b-d081-40b8-93c9-ae21d4d528ac",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "recipient": "customer@pressora.in",
+      "subject": "PR-2026-1004 — Revised Proof v3 ready for review",
+      "eventType": "PROOF_READY",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:42:39.274Z"
+    },
+    {
+      "id": "eml-431553fc-335c-4790-9a80-09df359bc104",
+      "orderId": "ord-85605273-2846-4720-bd28-9673d9e37da9",
+      "recipient": "customer@pressora.in",
+      "subject": "PR-2026-1004 — v3 approved & queued for production",
+      "eventType": "PROOF_APPROVED",
+      "status": "dispatched",
+      "createdAt": "2026-12-07T18:43:05.932Z"
+    },
+    {
+      "id": "eml-e256efa9-ebb1-4c4b-97bc-8166918efbb7",
+      "orderId": "ord-9daf66aa-8ba7-4b72-bcb8-d0fae0c2e6b9",
+      "recipient": "testcust_1796719925449@example.com",
+      "subject": "Order PR-2026-1005 received — Proof v1 ready for review",
+      "eventType": "PROOF_READY",
+      "status": "dispatched",
+      "createdAt": "2026-12-08T08:52:07.039Z"
+    },
+    {
+      "id": "eml-c246bf3a-b9f1-4467-bda4-b03c18530016",
+      "orderId": "ord-d924c162-ad86-4e98-81cc-9b07cf28d92c",
+      "recipient": "customer@pressora.in",
+      "subject": "Quote PR-2026-1006 saved — Proof v1 preview attached",
+      "eventType": "ORDER_CONFIRMED",
+      "status": "logged_only",
+      "provider": "log",
+      "detail": "Recorded in workshop log (configure SMTP_* or RESEND_API_KEY for live inbox delivery).",
+      "createdAt": "2026-12-09T10:06:04.035Z"
+    },
+    {
+      "id": "eml-63705b8f-30a4-4bd4-80ee-a9ef1727a61d",
+      "orderId": "ord-d924c162-ad86-4e98-81cc-9b07cf28d92c",
+      "recipient": "customer@pressora.in",
+      "subject": "Payment confirmed for PR-2026-1006 — Proof v1 ready for sign-off",
+      "eventType": "PROOF_READY",
+      "status": "logged_only",
+      "provider": "log",
+      "detail": "Recorded in workshop log (configure SMTP_* or RESEND_API_KEY for live inbox delivery).",
+      "createdAt": "2026-12-09T10:06:06.202Z"
+    },
+    {
+      "id": "eml-51a15574-073c-43b6-b877-d43e80cf9a82",
+      "orderId": null,
+      "recipient": "admin@pressora.in",
+      "subject": "Pressora SMTP / Email Delivery Verification",
+      "eventType": "TEST_EMAIL",
+      "status": "logged_only",
+      "provider": "log",
+      "detail": "Recorded in workshop log (configure SMTP_* or RESEND_API_KEY for live inbox delivery).",
+      "createdAt": "2026-12-09T10:06:09.396Z"
+    },
+    {
+      "id": "eml-c508fcd6-8a78-475d-ae8f-297e7c64bf8f",
+      "orderId": "ord-1f0d6ac0-5327-4ae6-9882-1fd5190c210f",
+      "recipient": "customer@pressora.in",
+      "subject": "Quote PR-2026-1007 saved — Proof v1 preview attached",
+      "eventType": "ORDER_CONFIRMED",
+      "status": "logged_only",
+      "provider": "log",
+      "detail": "Recorded in workshop log (configure SMTP_* or RESEND_API_KEY for live inbox delivery).",
+      "createdAt": "2026-12-09T10:07:47.282Z"
+    },
+    {
+      "id": "eml-eeeb73cc-ed8b-43ed-bfbb-d78abbc43bcf",
+      "orderId": "ord-1f0d6ac0-5327-4ae6-9882-1fd5190c210f",
+      "recipient": "customer@pressora.in",
+      "subject": "Payment confirmed for PR-2026-1007 — Proof v1 ready for sign-off",
+      "eventType": "PROOF_READY",
+      "status": "logged_only",
+      "provider": "log",
+      "detail": "Recorded in workshop log (configure SMTP_* or RESEND_API_KEY for live inbox delivery).",
+      "createdAt": "2026-12-09T10:07:49.723Z"
+    }
+  ]
+}

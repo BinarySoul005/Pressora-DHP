@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pressora · Custom Web-to-Print Platform</title>
+    <meta name="description" content="Six print divisions, one owned transactional web-to-print platform with live millimeter pricing, constrained browser designer, CSV variable-data merge, and approval-gated production." />
+    <meta property="og:title" content="Pressora · Custom Web-to-Print Platform" />
+    <meta property="og:description" content="Six print divisions, one owned transactional web-to-print platform." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23141413'/%3E%3Cpath d='M12 10h11a7 7 0 0 1 0 14h-6v6h-5V10Zm5 5v4h6a2 2 0 1 0 0-4h-6Z' fill='%23F5F5F3'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%23C82D1B'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pressora-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-[#F5F5F3] text-[#141413] dark:bg-[#111110] dark:text-[#F4F4F0] transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
