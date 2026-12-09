@@ -26,6 +26,7 @@ import {
   pushInvoicesToXero,
 } from './src/server/xeroClient';
 import { resolveUserRole } from './src/lib/adminConfig';
+import { parseAdminCustomerProfileUpdate } from './src/lib/adminUtils';
 import { calculateQuote } from './src/lib/pricing';
 import {
   buildInvoicePdf,
@@ -1109,6 +1110,57 @@ export async function createServerApp() {
       xeroConnectionName: xeroConnection.tenantName,
       workshopAlertEmail: process.env.WORKSHOP_ALERT_EMAIL?.trim() || adminEmail,
     });
+  });
+
+  app.patch('/api/admin/users/:userId', requireAdmin, async (req: AuthedRequest, res) => {
+    if (!supabaseAdmin) {
+      res.status(503).json({ error: 'Supabase server credentials are not configured.' });
+      return;
+    }
+
+    const { userId } = req.params;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
+      res.status(400).json({ error: 'A valid customer ID is required.' });
+      return;
+    }
+
+    const profile = parseAdminCustomerProfileUpdate(req.body);
+    if (!profile) {
+      res.status(400).json({
+        error: 'Provide a name (up to 120 characters), company (up to 160), and phone (up to 40).',
+      });
+      return;
+    }
+
+    try {
+      const { data, error } = await supabaseAdmin
+        .from('users')
+        .update({
+          full_name: profile.fullName,
+          company_name: profile.companyName,
+          phone: profile.phone,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', userId)
+        .eq('role', 'customer')
+        .select('id')
+        .maybeSingle();
+
+      if (error) {
+        console.error('Could not update customer profile:', error);
+        res.status(500).json({ error: 'Could not save the customer profile.' });
+        return;
+      }
+      if (!data) {
+        res.status(404).json({ error: 'Customer profile not found.' });
+        return;
+      }
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Could not update customer profile:', error);
+      res.status(500).json({ error: 'Could not save the customer profile.' });
+    }
   });
 
   app.post(

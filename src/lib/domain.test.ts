@@ -14,6 +14,10 @@ import {
 } from './previewSvg';
 import { resolveUserRole } from './adminConfig';
 import {
+  matchesOrderProductType,
+  parseAdminCustomerProfileUpdate,
+} from './adminUtils';
+import {
   isValidDocId,
   sanitizeCsvRows,
   sanitizeDocId,
@@ -325,6 +329,37 @@ test('resolveUserRole only honors the role assigned in Supabase', () => {
   assert.equal(resolveUserRole('customer'), 'customer');
   assert.equal(resolveUserRole(undefined), 'customer');
   assert.equal(resolveUserRole('admin@example.com'), 'customer');
+});
+
+test('admin product-type filter matches any order item in the selected division', () => {
+  const items = [{ divisionSlug: 'labels-stickers' }, { divisionSlug: 'mtb-boards' }];
+  assert.equal(matchesOrderProductType(items, 'mtb-boards'), true);
+  assert.equal(matchesOrderProductType(items, 'trophies'), false);
+  assert.equal(matchesOrderProductType(items, 'ALL'), true);
+});
+
+test('admin customer profile updates accept only valid editable fields', () => {
+  assert.deepEqual(
+    parseAdminCustomerProfileUpdate({
+      fullName: '  Sam Customer ',
+      companyName: ' Example Co ',
+      phone: ' 12345 ',
+    }),
+    { fullName: 'Sam Customer', companyName: 'Example Co', phone: '12345' }
+  );
+  assert.equal(
+    parseAdminCustomerProfileUpdate({
+      fullName: 'Sam Customer',
+      companyName: '',
+      phone: '',
+      role: 'admin',
+    }),
+    null
+  );
+  assert.equal(
+    parseAdminCustomerProfileUpdate({ fullName: ' ', companyName: '', phone: '' }),
+    null
+  );
 });
 
 test('normalizeSmtpPass strips spaces for Gmail App Passwords only', () => {

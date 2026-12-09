@@ -12,6 +12,11 @@ import {
 } from '../lib/supabaseDb';
 import { formatInr } from '../lib/pricing';
 import { getXeroInvoicePayload } from '../lib/xero';
+import {
+  matchesOrderProductType,
+  parseAdminCustomerProfileUpdate,
+  type AdminCustomerProfileUpdate,
+} from '../lib/adminUtils';
 import { PipelineStatusBadge } from './BrandMark';
 import { CatalogManager } from './CatalogManager';
 import { useToast } from './ToastProvider';
@@ -54,9 +59,18 @@ export function AdminConsole({ adminUser, catalog, onCatalogChange }: AdminConso
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [stageFilter, setStageFilter] = useState<string>('ALL');
+  const [productTypeFilter, setProductTypeFilter] = useState('ALL');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [activeTab, setActiveTab] = useState<'pipeline' | 'catalog' | 'customers' | 'emails'>('pipeline');
+  const [customerQuery, setCustomerQuery] = useState('');
+  const [editingCustomerId, setEditingCustomerId] = useState<string | null>(null);
+  const [customerDraft, setCustomerDraft] = useState<AdminCustomerProfileUpdate>({
+    fullName: '',
+    companyName: '',
+    phone: '',
+  });
+  const [savingCustomerId, setSavingCustomerId] = useState<string | null>(null);
   const [xeroJson, setXeroJson] = useState<string | null>(null);
   const [xeroModalMsg, setXeroModalMsg] = useState<string | null>(null);
   const [bannerMsg, setBannerMsg] = useState<string | null>(null);
@@ -125,12 +139,76 @@ export function AdminConsole({ adminUser, catalog, onCatalogChange }: AdminConso
   const filtered = useMemo(() => {
     return orders.filter((o) => {
       const matchesStage = stageFilter === 'ALL' || o.status === stageFilter;
-      const hay = `${o.orderNumber} ${o.customerEmail} ${o.customerName} ${o.items[0]?.divisionSlug || ''}`.toLowerCase();
+      const itemSearch = o.items
+        .map((item) => `${item.productName} ${item.divisionSlug}`)
+        .join(' ');
+      const hay = `${o.orderNumber} ${o.customerEmail} ${o.customerName} ${itemSearch}`.toLowerCase();
       const orderDate = o.createdAt.slice(0, 10);
       const matchesDate = (!startDate || orderDate >= startDate) && (!endDate || orderDate <= endDate);
-      return matchesStage && matchesDate && hay.includes(query.toLowerCase());
+      const matchesQuery = hay.includes(query.trim().toLowerCase());
+      const matchesProductType = matchesOrderProductType(o.items, productTypeFilter);
+      return matchesStage && matchesDate && matchesQuery && matchesProductType;
     });
-  }, [orders, query, stageFilter, startDate, endDate]);
+  }, [orders, query, stageFilter, productTypeFilter, startDate, endDate]);
+
+  const filteredCustomers = useMemo(() => {
+    const needle = customerQuery.trim().toLowerCase();
+    return customers.filter((customer) =>
+      `${customer.fullName} ${customer.email} ${customer.companyName}`.toLowerCase().includes(needle)
+    );
+  }, [customers, customerQuery]);
+
+  const startEditingCustomer = (customer: UserProfile) => {
+    setEditingCustomerId(customer.id);
+    setCustomerDraft({
+      fullName: customer.fullName,
+      companyName: customer.companyName,
+      phone: customer.phone,
+    });
+  };
+
+  const saveCustomerProfile = async (customerId: string) => {
+    const profile = parseAdminCustomerProfileUpdate(customerDraft);
+    if (!profile) {
+      toastError('Could not update customer', 'Enter a name and keep the profile fields within their limits.');
+      return;
+    }
+
+    setSavingCustomerId(customerId);
+    try {
+      const response = await apiFetch(`/api/admin/users/${encodeURIComponent(customerId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profile),
+      });
+      const result: unknown = await response.json();
+      if (!response.ok) {
+        const message =
+          result &&
+          typeof result === 'object' &&
+          'error' in result &&
+          typeof result.error === 'string'
+            ? result.error
+            : `Request failed with status ${response.status}.`;
+        throw new Error(message);
+      }
+
+      setCustomers((current) =>
+        current.map((customer) =>
+          customer.id === customerId ? { ...customer, ...profile } : customer
+        )
+      );
+      setEditingCustomerId(null);
+      toastSuccess('Customer updated', 'The customer profile has been saved.');
+    } catch (error) {
+      toastError(
+        'Could not update customer',
+        error instanceof Error ? error.message : 'The customer profile could not be saved.'
+      );
+    } finally {
+      setSavingCustomerId(null);
+    }
+  };
 
   const paidRevenue = useMemo(
     () => orders
@@ -621,11 +699,24 @@ export function AdminConsole({ adminUser, catalog, onCatalogChange }: AdminConso
             <input
               type="search"
               aria-label="Search Orders"
-              placeholder="Search order, customer, division..."
+              placeholder="Search order, customer, product..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="h-9 px-3 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#1B1B19] text-[#141413] dark:text-[#F4F4F0] text-xs w-64"
             />
+            <select
+              aria-label="Filter jobs by product type"
+              value={productTypeFilter}
+              onChange={(event) => setProductTypeFilter(event.target.value)}
+              className="h-9 px-2 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#1B1B19] text-[#141413] dark:text-[#F4F4F0] text-xs"
+            >
+              <option value="ALL">All product types</option>
+              {catalog.divisions.map((division) => (
+                <option key={division.slug} value={division.slug}>
+                  {division.name}
+                </option>
+              ))}
+            </select>
             <label className="sr-only" htmlFor="orders-start-date">Orders from date</label>
             <input
               id="orders-start-date"
@@ -742,26 +833,124 @@ export function AdminConsole({ adminUser, catalog, onCatalogChange }: AdminConso
       )}
 
       {activeTab === 'customers' && (
-        <div className="bg-white dark:bg-[#1B1B19] border border-[#141413]/12 dark:border-white/12 rounded-2xl divide-y divide-[#141413]/10 dark:divide-white/10">
-          {customers.length === 0 ? (
-            <div className="p-6 text-xs font-mono-spec text-[#6B6B65] dark:text-[#8B8B83]">
-              No customer profiles synced yet.
-            </div>
-          ) : (
-            customers.map((c) => (
-              <div key={c.id} className="p-4 flex flex-wrap justify-between items-center gap-3 text-sm">
-                <div>
-                  <div className="font-semibold text-[#141413] dark:text-[#F4F4F0]">{c.fullName}</div>
-                  <div className="text-xs font-mono-spec text-[#4A4A46] dark:text-[#B8B8B0]">
-                    {c.email} · {c.companyName || 'Direct'}
-                  </div>
-                </div>
-                <span className="text-xs font-mono-spec text-[#6B6B65] dark:text-[#8B8B83]">
-                  Joined {c.createdAt.slice(0, 10)}
-                </span>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-[#4A4A46] dark:text-[#B8B8B0]">
+              Update customer contact details. Sign-in credentials and administrator access stay protected.
+            </p>
+            <input
+              type="search"
+              aria-label="Search customers"
+              placeholder="Search name, email, company..."
+              value={customerQuery}
+              onChange={(event) => setCustomerQuery(event.target.value)}
+              className="h-9 px-3 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#1B1B19] text-[#141413] dark:text-[#F4F4F0] text-xs w-64"
+            />
+          </div>
+          <div className="bg-white dark:bg-[#1B1B19] border border-[#141413]/12 dark:border-white/12 rounded-2xl divide-y divide-[#141413]/10 dark:divide-white/10">
+            {filteredCustomers.length === 0 ? (
+              <div className="p-6 text-xs font-mono-spec text-[#6B6B65] dark:text-[#8B8B83]">
+                {customers.length === 0 ? 'No customer profiles synced yet.' : 'No customers match your search.'}
               </div>
-            ))
-          )}
+            ) : (
+              filteredCustomers.map((customer) => {
+                const isEditing = editingCustomerId === customer.id;
+                const isSaving = savingCustomerId === customer.id;
+                return (
+                  <div key={customer.id} className="p-4 space-y-3 text-sm">
+                    <div className="flex flex-wrap justify-between items-center gap-3">
+                      <div>
+                        <div className="font-semibold text-[#141413] dark:text-[#F4F4F0]">
+                          {customer.fullName}
+                        </div>
+                        <div className="text-xs font-mono-spec text-[#4A4A46] dark:text-[#B8B8B0]">
+                          {customer.email} · {customer.companyName || 'Direct'}
+                          {customer.phone ? ` · ${customer.phone}` : ''}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xs font-mono-spec text-[#6B6B65] dark:text-[#8B8B83]">
+                          Joined {customer.createdAt.slice(0, 10)}
+                        </span>
+                        {!isEditing && (
+                          <button
+                            type="button"
+                            onClick={() => startEditingCustomer(customer)}
+                            disabled={savingCustomerId !== null}
+                            className="px-3 py-1.5 rounded-lg border border-[#141413]/12 dark:border-white/12 text-xs font-mono-spec text-[#141413] dark:text-[#F4F4F0] disabled:opacity-50 cursor-pointer"
+                          >
+                            Edit profile
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    {isEditing && (
+                      <form
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          void saveCustomerProfile(customer.id);
+                        }}
+                        className="grid gap-3 sm:grid-cols-3"
+                      >
+                        <label className="grid gap-1 text-xs text-[#4A4A46] dark:text-[#B8B8B0]">
+                          Full name
+                          <input
+                            required
+                            maxLength={120}
+                            value={customerDraft.fullName}
+                            onChange={(event) =>
+                              setCustomerDraft((draft) => ({ ...draft, fullName: event.target.value }))
+                            }
+                            className="h-9 px-3 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#141412] text-[#141413] dark:text-[#F4F4F0]"
+                          />
+                        </label>
+                        <label className="grid gap-1 text-xs text-[#4A4A46] dark:text-[#B8B8B0]">
+                          Company
+                          <input
+                            maxLength={160}
+                            value={customerDraft.companyName}
+                            onChange={(event) =>
+                              setCustomerDraft((draft) => ({ ...draft, companyName: event.target.value }))
+                            }
+                            className="h-9 px-3 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#141412] text-[#141413] dark:text-[#F4F4F0]"
+                          />
+                        </label>
+                        <label className="grid gap-1 text-xs text-[#4A4A46] dark:text-[#B8B8B0]">
+                          Phone
+                          <input
+                            type="tel"
+                            maxLength={40}
+                            value={customerDraft.phone}
+                            onChange={(event) =>
+                              setCustomerDraft((draft) => ({ ...draft, phone: event.target.value }))
+                            }
+                            className="h-9 px-3 rounded-lg border border-[#141413]/12 dark:border-white/12 bg-white dark:bg-[#141412] text-[#141413] dark:text-[#F4F4F0]"
+                          />
+                        </label>
+                        <div className="sm:col-span-3 flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingCustomerId(null)}
+                            disabled={isSaving}
+                            className="px-3 py-1.5 rounded-lg border border-[#141413]/12 dark:border-white/12 text-xs font-mono-spec text-[#141413] dark:text-[#F4F4F0] disabled:opacity-50 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            disabled={isSaving}
+                            className="px-3 py-1.5 rounded-lg bg-[#141413] dark:bg-[#D63D29] text-white text-xs font-mono-spec disabled:opacity-50 cursor-pointer"
+                          >
+                            {isSaving ? 'Saving...' : 'Save profile'}
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </div>
         </div>
       )}
 
